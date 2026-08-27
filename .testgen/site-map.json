@@ -1,0 +1,652 @@
+{
+  "surveyedAt": "2026-08-27T13:03:41.915Z",
+  "baseUrl": "https://opensource-demo.orangehrmlive.com/",
+  "jobId": "3a11680f",
+  "signedIn": true,
+  "summary": "OrangeHRM is a human-resource management web application. The public area consists of a login page. After signing in, a persistent side-panel provides access to the main modules: Admin, PIM, Leave, Time, Recruitment, My Info, Performance, Dashboard, Directory, Maintenance, Claim and Buzz. Each module has a top-bar sub-menu and a content area that is usually a filterable list/table or a data-entry form. Most screens share common patterns: a collapsible filter panel, Reset/Search buttons, an Add (or Save) button, and an OXD data table.",
+  "signIn": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+    "usernameLocator": "getByRole('textbox', { name: 'Username' })",
+    "passwordLocator": "getByRole('textbox', { name: 'Password' })",
+    "submitLocator": "getByRole('button', { name: 'Login' })",
+    "landingUrl": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+    "signedInLocator": "getByRole('heading', { name: 'Dashboard' })",
+    "notes": "Demo credentials are pre-filled on the login page: Admin / admin123. The login page also shows a 'Forgot your password?' link."
+  },
+  "pages": [
+    {
+      "name": "Login",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+      "purpose": "Authenticate users",
+      "requiresAuth": false,
+      "keyElements": [
+        {
+          "locator": "getByRole('textbox', { name: 'Username' })",
+          "name": "Username field"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Password' })",
+          "name": "Password field"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Login' })",
+          "name": "Login button"
+        },
+        {
+          "locator": "getByRole('paragraph').filter({ hasText: 'Forgot your password?' })",
+          "name": "Forgot password link"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+      "purpose": "Overview with quick-launch widgets and buzz feed",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Dashboard' })",
+          "name": "Dashboard heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Assign Leave' })",
+          "name": "Quick Launch - Assign Leave"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Leave List' })",
+          "name": "Quick Launch - Leave List"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Apply Leave' })",
+          "name": "Quick Launch - Apply Leave"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Search' })",
+          "name": "Side panel search"
+        }
+      ]
+    },
+    {
+      "name": "Admin - System Users",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers",
+      "purpose": "Manage system users",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Admin' })",
+          "name": "Admin heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'System Users' })",
+          "name": "System Users heading"
+        },
+        {
+          "locator": "getByRole('textbox').nth(1)",
+          "name": "Username filter"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Add' })",
+          "name": "Add user button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Users table"
+        }
+      ]
+    },
+    {
+      "name": "Admin - Job Titles",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList",
+      "purpose": "Manage job titles",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Job Titles' })",
+          "name": "Job Titles heading"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Add' })",
+          "name": "Add job title button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Job titles table"
+        }
+      ]
+    },
+    {
+      "name": "PIM - Employee List",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList",
+      "purpose": "List and search employees",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'PIM' })",
+          "name": "PIM heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Employee Information' })",
+          "name": "Employee Information heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Add' })",
+          "name": "Add employee button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Employees table"
+        }
+      ]
+    },
+    {
+      "name": "PIM - Add Employee",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee",
+      "purpose": "Create a new employee record",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Add Employee' })",
+          "name": "Add Employee heading"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'First Name' })",
+          "name": "First Name"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Middle Name' })",
+          "name": "Middle Name"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Last Name' })",
+          "name": "Last Name"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Save' })",
+          "name": "Save button"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Cancel' })",
+          "name": "Cancel button"
+        }
+      ]
+    },
+    {
+      "name": "Leave - Leave List",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewLeaveList",
+      "purpose": "View and filter leave requests",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Leave', exact: true })",
+          "name": "Leave heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Leave List' })",
+          "name": "Leave List heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Leave list table"
+        }
+      ]
+    },
+    {
+      "name": "Leave - Apply Leave",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave",
+      "purpose": "Submit a leave request",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Apply Leave' })",
+          "name": "Apply Leave heading"
+        }
+      ]
+    },
+    {
+      "name": "Time - Timesheets",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet",
+      "purpose": "View and manage employee timesheets",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Time', exact: true })",
+          "name": "Time heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Select Employee' })",
+          "name": "Select Employee heading"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Type for hints...' })",
+          "name": "Employee name input"
+        },
+        {
+          "locator": "locator('form').getByRole('button', { name: 'View' })",
+          "name": "View button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Pending timesheets table"
+        }
+      ]
+    },
+    {
+      "name": "Recruitment - Candidates",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewCandidates",
+      "purpose": "Manage job candidates",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Recruitment' })",
+          "name": "Recruitment heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Candidates' })",
+          "name": "Candidates heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Add' })",
+          "name": "Add candidate button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Candidates table"
+        }
+      ]
+    },
+    {
+      "name": "Recruitment - Vacancies",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewJobVacancy",
+      "purpose": "Manage job vacancies",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Vacancies' })",
+          "name": "Vacancies heading"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Add' })",
+          "name": "Add vacancy button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Vacancies table"
+        }
+      ]
+    },
+    {
+      "name": "My Info - Personal Details",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7",
+      "purpose": "View and edit own employee details",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'PIM' })",
+          "name": "PIM heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Demo Source' })",
+          "name": "Employee name heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Personal Details' })",
+          "name": "Personal Details heading"
+        },
+        {
+          "locator": "locator('form').filter({ hasText: 'Employee Full NameEmployee' }).getByRole('button')",
+          "name": "Save button (Personal Details)"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Attachments table"
+        }
+      ]
+    },
+    {
+      "name": "Performance - Employee Reviews",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchEvaluatePerformanceReview",
+      "purpose": "Manage performance reviews",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Performance' })",
+          "name": "Performance heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Employee Reviews' })",
+          "name": "Employee Reviews heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Reviews table"
+        }
+      ]
+    },
+    {
+      "name": "Directory",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/directory/viewDirectory",
+      "purpose": "Employee directory with search",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "locator('h6')",
+          "name": "Directory page heading (h6)"
+        },
+        {
+          "locator": "locator('h5')",
+          "name": "Directory section heading (h5)"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'Type for hints...' })",
+          "name": "Employee Name filter"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - Administrator Access",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/maintenance/purgeEmployee",
+      "purpose": "Re-authenticate for critical admin functions",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Administrator Access' })",
+          "name": "Administrator Access heading"
+        },
+        {
+          "locator": "locator('input[name=\"username\"]')",
+          "name": "Username field (disabled, pre-filled)"
+        },
+        {
+          "locator": "locator('input[name=\"password\"]')",
+          "name": "Password field"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Confirm' })",
+          "name": "Confirm button"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Cancel' })",
+          "name": "Cancel button"
+        }
+      ]
+    },
+    {
+      "name": "Claim - Employee Claims",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim",
+      "purpose": "View and assign employee claims",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Claim', exact: true })",
+          "name": "Claim heading"
+        },
+        {
+          "locator": "getByRole('heading', { name: 'Employee Claims' })",
+          "name": "Employee Claims heading"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Search' })",
+          "name": "Search button"
+        },
+        {
+          "locator": "getByRole('button', { name: ' Assign Claim' })",
+          "name": "Assign Claim button"
+        },
+        {
+          "locator": "getByRole('table')",
+          "name": "Claims table"
+        }
+      ]
+    },
+    {
+      "name": "Buzz",
+      "url": "https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz",
+      "purpose": "Social feed for company updates",
+      "requiresAuth": true,
+      "keyElements": [
+        {
+          "locator": "getByRole('heading', { name: 'Buzz' })",
+          "name": "Buzz heading"
+        },
+        {
+          "locator": "getByRole('textbox', { name: 'What\\'s on your mind?' })",
+          "name": "Post textbox"
+        },
+        {
+          "locator": "getByRole('button', { name: 'Post', exact: true })",
+          "name": "Post button"
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Admin",
+      "locator": "getByRole('link', { name: 'Admin' })",
+      "target": "/web/index.php/admin/viewAdminModule"
+    },
+    {
+      "label": "PIM",
+      "locator": "getByRole('link', { name: 'PIM' })",
+      "target": "/web/index.php/pim/viewPimModule"
+    },
+    {
+      "label": "Leave",
+      "locator": "getByRole('link', { name: 'Leave' })",
+      "target": "/web/index.php/leave/viewLeaveModule"
+    },
+    {
+      "label": "Time",
+      "locator": "getByRole('link', { name: 'Time' })",
+      "target": "/web/index.php/time/viewTimeModule"
+    },
+    {
+      "label": "Recruitment",
+      "locator": "getByRole('link', { name: 'Recruitment' })",
+      "target": "/web/index.php/recruitment/viewRecruitmentModule"
+    },
+    {
+      "label": "My Info",
+      "locator": "getByRole('link', { name: 'My Info' })",
+      "target": "/web/index.php/pim/viewMyDetails"
+    },
+    {
+      "label": "Performance",
+      "locator": "getByRole('link', { name: 'Performance' })",
+      "target": "/web/index.php/performance/viewPerformanceModule"
+    },
+    {
+      "label": "Dashboard",
+      "locator": "getByRole('link', { name: 'Dashboard' })",
+      "target": "/web/index.php/dashboard/index"
+    },
+    {
+      "label": "Directory",
+      "locator": "getByRole('link', { name: 'Directory' })",
+      "target": "/web/index.php/directory/viewDirectory"
+    },
+    {
+      "label": "Maintenance",
+      "locator": "getByRole('link', { name: 'Maintenance' })",
+      "target": "/web/index.php/maintenance/viewMaintenanceModule"
+    },
+    {
+      "label": "Claim",
+      "locator": "getByRole('link', { name: 'Claim' })",
+      "target": "/web/index.php/claim/viewClaimModule"
+    },
+    {
+      "label": "Buzz",
+      "locator": "getByRole('link', { name: 'Buzz' })",
+      "target": "/web/index.php/buzz/viewBuzz"
+    }
+  ],
+  "suggestedPageObjects": [
+    {
+      "className": "LoginPage",
+      "file": "src/pages/LoginPage.ts",
+      "covers": "Login screen"
+    },
+    {
+      "className": "DashboardPage",
+      "file": "src/pages/DashboardPage.ts",
+      "covers": "Dashboard overview"
+    },
+    {
+      "className": "AdminUserManagementPage",
+      "file": "src/pages/admin/AdminUserManagementPage.ts",
+      "covers": "Admin > System Users list"
+    },
+    {
+      "className": "AdminJobTitlesPage",
+      "file": "src/pages/admin/AdminJobTitlesPage.ts",
+      "covers": "Admin > Job Titles list"
+    },
+    {
+      "className": "PimEmployeeListPage",
+      "file": "src/pages/pim/PimEmployeeListPage.ts",
+      "covers": "PIM > Employee List"
+    },
+    {
+      "className": "PimAddEmployeePage",
+      "file": "src/pages/pim/PimAddEmployeePage.ts",
+      "covers": "PIM > Add Employee form"
+    },
+    {
+      "className": "LeaveListPage",
+      "file": "src/pages/leave/LeaveListPage.ts",
+      "covers": "Leave > Leave List"
+    },
+    {
+      "className": "LeaveApplyPage",
+      "file": "src/pages/leave/LeaveApplyPage.ts",
+      "covers": "Leave > Apply Leave"
+    },
+    {
+      "className": "TimeTimesheetsPage",
+      "file": "src/pages/time/TimeTimesheetsPage.ts",
+      "covers": "Time > Timesheets"
+    },
+    {
+      "className": "RecruitmentCandidatesPage",
+      "file": "src/pages/recruitment/RecruitmentCandidatesPage.ts",
+      "covers": "Recruitment > Candidates"
+    },
+    {
+      "className": "RecruitmentVacanciesPage",
+      "file": "src/pages/recruitment/RecruitmentVacanciesPage.ts",
+      "covers": "Recruitment > Vacancies"
+    },
+    {
+      "className": "MyInfoPage",
+      "file": "src/pages/pim/MyInfoPage.ts",
+      "covers": "My Info > Personal Details"
+    },
+    {
+      "className": "PerformanceReviewsPage",
+      "file": "src/pages/performance/PerformanceReviewsPage.ts",
+      "covers": "Performance > Employee Reviews"
+    },
+    {
+      "className": "DirectoryPage",
+      "file": "src/pages/directory/DirectoryPage.ts",
+      "covers": "Directory search"
+    },
+    {
+      "className": "MaintenanceAccessPage",
+      "file": "src/pages/maintenance/MaintenanceAccessPage.ts",
+      "covers": "Maintenance > Administrator Access re-auth"
+    },
+    {
+      "className": "ClaimEmployeeClaimsPage",
+      "file": "src/pages/claim/ClaimEmployeeClaimsPage.ts",
+      "covers": "Claim > Employee Claims"
+    },
+    {
+      "className": "BuzzPage",
+      "file": "src/pages/buzz/BuzzPage.ts",
+      "covers": "Buzz newsfeed"
+    }
+  ],
+  "notes": "1. All application screens except the login page require authentication. Tests should live in the 'app' area; only the login page belongs to 'public'.\n2. The side-panel search box (getByRole('textbox', { name: 'Search' })) filters the navigation menu items.\n3. Most list screens share a common pattern: collapsible filter area, Reset/Search buttons, an Add button, and an OXD table. Table locators are generally getByRole('table') but on some pages Playwright falls back to getByText containing the full table text; prefer getByRole('table') where possible.\n4. The Maintenance module prompts for re-authentication before showing its actual content.\n5. The profile picture / user name in the top-right opens a dropdown with About, Support, Change Password and Logout menu items.\n6. Sub-menus in the top bar (e.g. Admin > Job, Leave > Entitlements) are opened by clicking the parent item and then selecting a menuitem.\n7. No data was created, edited or deleted during this survey.",
+  "verifiedLocators": [
+    "getByRole('textbox', { name: 'Username' })",
+    "getByRole('textbox', { name: 'Password' })",
+    "getByRole('button', { name: 'Login' })",
+    "getByRole('heading', { name: 'Dashboard' })",
+    "getByRole('textbox', { name: 'Search' })",
+    "getByRole('heading', { name: 'Admin' })",
+    "getByRole('textbox').nth(1)",
+    "getByRole('button', { name: 'Search' })",
+    "getByRole('button', { name: ' Add' })",
+    "getByRole('table')",
+    "getByRole('heading', { name: 'PIM' })",
+    "getByRole('heading', { name: 'Employee Information' })",
+    "getByRole('heading', { name: 'Leave', exact: true })",
+    "getByRole('heading', { name: 'Leave List' })",
+    "getByRole('heading', { name: 'Time', exact: true })",
+    "getByRole('heading', { name: 'Select Employee' })",
+    "getByRole('textbox', { name: 'Type for hints...' })",
+    "locator('form').getByRole('button', { name: 'View' })",
+    "getByText('Employee NameTimesheet PeriodActionsDemo Open Source2023-16-01 - 2023-22-01')",
+    "getByRole('heading', { name: 'Recruitment' })",
+    "getByRole('heading', { name: 'Candidates' })",
+    "getByRole('heading', { name: 'Demo Source' })",
+    "getByRole('heading', { name: 'Personal Details' })",
+    "locator('form').filter({ hasText: 'Employee Full NameEmployee' }).getByRole('button')",
+    "getByText('File NameDescriptionSizeTypeDate AddedAdded ByActionstest.pngtest53.16 kBimage/')",
+    "getByRole('heading', { name: 'Performance' })",
+    "getByRole('heading', { name: 'Employee Reviews' })",
+    "locator('h6')",
+    "locator('h5')",
+    "getByRole('heading', { name: 'Administrator Access' })",
+    "locator('input[name=\"username\"]')",
+    "locator('input[name=\"password\"]')",
+    "getByRole('button', { name: 'Confirm' })",
+    "getByRole('heading', { name: 'Claim', exact: true })",
+    "getByRole('heading', { name: 'Employee Claims' })",
+    "getByRole('button', { name: ' Assign Claim' })",
+    "getByRole('heading', { name: 'Buzz' })",
+    "getByRole('textbox', { name: 'What\\'s on your mind?' })",
+    "getByRole('button', { name: 'Post', exact: true })",
+    "getByRole('heading', { name: 'Job Titles' })",
+    "getByText('Job TitlesAscendingDescendingJob DescriptionActionsAshu7996abccdeAutomaton')",
+    "getByRole('heading', { name: 'Add Employee' })",
+    "getByRole('textbox', { name: 'First Name' })",
+    "getByRole('textbox', { name: 'Middle Name' })",
+    "getByRole('textbox', { name: 'Last Name' })",
+    "getByRole('button', { name: 'Save' })",
+    "getByRole('button', { name: 'Cancel' })",
+    "getByRole('heading', { name: 'Vacancies' })",
+    "getByRole('heading', { name: 'Apply Leave' })",
+    "getByRole('button', { name: 'Assign Leave' })",
+    "getByRole('button', { name: 'Leave List' })",
+    "getByRole('button', { name: 'Apply Leave' })",
+    "getByRole('menuitem', { name: 'About' })",
+    "getByRole('menuitem', { name: 'Logout' })"
+  ]
+}
