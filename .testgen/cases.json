@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "cases": []
+  "cases": [
+    {
+      "testId": "TC-PIM-01",
+      "pageId": "pim",
+      "area": "app",
+      "specPath": "tests/app/pim.spec.ts",
+      "title": "Assign claim to employee",
+      "steps": "Go to https://opensource-demo.orangehrmlive.com/\nType admin in the Username\nType admmin123 in the password\nClick on Login \nClick on Claim\nClick on + Assign Claim\nType Rahul  Das in Employee Name and select him\nSelect Accomodation in the Event\nSelect Algerian Dinar in the Currency\nClick on Create",
+      "jobId": "387a0e4e",
+      "createdAt": "2026-08-27T13:21:50.647Z",
+      "updatedAt": "2026-08-27T13:21:50.647Z"
+    }
+  ]
 }
