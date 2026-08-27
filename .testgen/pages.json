@@ -1,4 +1,15 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "id": "pim",
+      "name": "Claim",
+      "area": "app",
+      "url": "",
+      "needsAuth": true,
+      "pageObject": "PIMPage",
+      "notes": "",
+      "createdAt": "2026-08-27T13:04:42.288Z"
+    }
+  ]
 }

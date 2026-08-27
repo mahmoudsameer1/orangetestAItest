@@ -1,4 +1,6 @@
 import { test as base, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { PIMPage } from '../pages/PIMPage';
 
 /**
  * Every page object is exposed as a lazily constructed fixture, so specs read
@@ -9,10 +11,14 @@ import { test as base, expect } from '@playwright/test';
  * three blocks in that shape and generated page objects register themselves.
  */
 type Pages = {
+  pIMPage: PIMPage;
+  loginPage: LoginPage;
   // pageName: PageClass;
 };
 
 export const test = base.extend<Pages>({
+  pIMPage: async ({ page }, use) => use(new PIMPage(page)),
+  loginPage: async ({ page }, use) => use(new LoginPage(page)),
   // pageName: async ({ page }, use) => use(new PageClass(page)),
 });
 
