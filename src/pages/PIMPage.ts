@@ -17,8 +17,8 @@ export class PIMPage extends BasePage {
     this.claimMenuLink = page.getByRole('link', { name: 'Claim' });
     this.assignClaimButton = page.getByRole('button', { name: ' Assign Claim' });
     this.employeeNameInput = page.getByRole('textbox', { name: 'Type for hints...' });
-    this.eventDropdown = page.locator('div').filter({ hasText: /^-- Select --$/ }).nth(2);
-    this.currencyDropdown = page.locator('div:nth-child(2) > .oxd-input-group > div:nth-child(2) > .oxd-select-wrapper > .oxd-select-text');
+    this.eventDropdown = page.locator('.oxd-input-group').nth(1).locator('.oxd-select-text');
+    this.currencyDropdown = page.locator('.oxd-input-group').nth(2).locator('.oxd-select-text');
     this.createButton = page.getByRole('button', { name: 'Create' });
   }
 
@@ -49,9 +49,5 @@ export class PIMPage extends BasePage {
 
   async clickCreate(): Promise<void> {
     await this.createButton.click();
-  }
-
-  async expectClaimCreated(): Promise<void> {
-    await expect(this.assignClaimButton).toBeVisible();
   }
 }

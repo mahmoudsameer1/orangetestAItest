@@ -1,4 +1,4 @@
-import { test } from '../../src/fixtures/test-fixtures';
+import { test, expect } from '../../src/fixtures/test-fixtures';
 import { LoginPage } from '../../src/pages/LoginPage';
 import { PIMPage } from '../../src/pages/PIMPage';
 
@@ -17,6 +17,6 @@ test.describe('PIM', () => {
     await pimPage.selectCurrency();
     await pimPage.clickCreate();
 
-    await pimPage.expectClaimCreated();
+    await expect(page).toHaveURL(/\/claim\/assignClaim\/id\/\d+/);
   });
 });
