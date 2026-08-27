@@ -1,0 +1,20 @@
+{
+  "name": "orangetestaitest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end tests for orangetestAItest",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "dotenv": "^17.4.2",
+    "typescript": "^5.9.3"
+  }
+}

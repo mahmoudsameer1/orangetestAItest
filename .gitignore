@@ -1,0 +1,14 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+allure-results/
+allure-report/
+.auth/
+.env
+.testgen/*
+!.testgen/site-map.json
+!.testgen/pages.json
+!.testgen/cases.json
+.testgen-verifying.json
+.playwright-cli/

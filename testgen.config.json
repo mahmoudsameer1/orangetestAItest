@@ -1,0 +1,24 @@
+{
+  "name": "orangetestAItest",
+  "testRoot": "tests",
+  "areas": [
+    "public",
+    "app"
+  ],
+  "costlyAreas": [],
+  "pageObjectRoots": [
+    "src/pages",
+    "src/components"
+  ],
+  "fixturesFile": "src/fixtures/test-fixtures.ts",
+  "signInPerTest": true,
+  "storageState": "",
+  "setupProject": null,
+  "writableRoots": [
+    "src/pages/",
+    "src/components/",
+    "tests/"
+  ],
+  "testIdPrefix": "TC",
+  "domainNotes": "This suite has no shared sign-in and no saved session: every test signs itself in, inside the test, as its own first step, and gets a fresh browser session. The sign-in belongs in the test body rather than in test.beforeEach or a fixture, because each test is generated and verified on its own and must keep working when the next one is added beside it.\n\nSign-in credentials for this environment are in src/config/environment.ts as LOGIN_USER and LOGIN_PASSWORD. That file is committed, and it publishes both names into process.env before any spec runs, so a spec or a page object may read process.env.LOGIN_USER - but must never contain the credential itself.\n\nDescribe anything the model cannot read off disk: session rules, static credentials on this environment, identifiers that can only be used once, controls that need a retry rather than a longer wait."
+}
